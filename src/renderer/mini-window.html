@@ -1,25 +1,26 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light" data-palette="cobalt">
+<html lang="zh-CN" data-theme="dark" data-palette="olive">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>留白 — 悬浮播放器</title>
   <style>
     :root {
-      --bg: #0b0d11;
-      --fg: #eef1f6;
-      --muted: rgba(238, 241, 246, 0.72);
-      --glass: rgba(15, 18, 24, 0.72);
-      --border: rgba(255, 255, 255, 0.14);
-      --accent: #5e6ad2;
+      --bg: #0d0f0b;
+      --fg: #f4f4ed;
+      --muted: #b0b5a3;
+      --glass: rgba(23, 26, 19, 0.86);
+      --border: #3b4131;
+      --accent: #d2ff00;
     }
     html[data-theme="light"] {
-      --bg: #111318;
-      --fg: #f7f8fa;
-      --muted: rgba(247, 248, 250, 0.76);
-      --glass: rgba(20, 22, 28, 0.78);
-      --border: rgba(255, 255, 255, 0.18);
+      --bg: #0d0f0b;
+      --fg: #f4f4ed;
+      --muted: #b0b5a3;
+      --glass: rgba(23, 26, 19, 0.88);
+      --border: #3b4131;
     }
+    html[data-palette="olive"] { --accent: #d2ff00; }
     html[data-palette="cobalt"] { --accent: #3b82f6; }
     html[data-palette="pine"] { --accent: #14b8a6; }
     html[data-palette="indigo"] { --accent: #6366f1; }
@@ -129,9 +130,9 @@
       border-color: rgba(255, 255, 255, 0.24);
     }
     .mini-btn.is-active {
-      background: rgba(94, 106, 210, 0.34);
-      border-color: rgba(130, 143, 255, 0.72);
-      color: #ffffff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1b1e16;
     }
     .mini-btn.danger:hover {
       background: rgba(229, 72, 77, 0.88);

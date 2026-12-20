@@ -1,6 +1,6 @@
 [package]
 name = "liubai"
-version = "1.0.0"
+version = "1.1.0"
 description = "留白 — 轻快的 Windows 11 原生本地图片与视频浏览器"
 authors = ["Liubai"]
 edition = "2021"

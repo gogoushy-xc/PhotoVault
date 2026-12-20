@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-palette="cobalt">
+<html lang="zh-CN" data-theme="dark" data-palette="olive">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost https://asset.localhost stream: http://stream.localhost https://stream.localhost file: data: blob:; media-src 'self' asset: http://asset.localhost https://asset.localhost stream: http://stream.localhost https://stream.localhost file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self' file: ipc: http://ipc.localhost asset: http://asset.localhost stream: http://stream.localhost;" />
@@ -302,7 +302,8 @@
         </div>
         <span class="tb-sep tb-mode-sep" aria-hidden="true"></span>
         <div class="tb-palette-picker" id="paletteQuickPicker" role="group" aria-label="内置高级配色">
-          <button type="button" class="tb-swatch-dot is-active" data-palette-option="cobalt" title="瑞士钴蓝（默认）" aria-label="瑞士钴蓝" aria-pressed="true"><span style="background:#2563eb"></span></button>
+          <button type="button" class="tb-swatch-dot is-active" data-palette-option="olive" title="暗橄榄荧光（默认）" aria-label="暗橄榄荧光" aria-pressed="true"><span style="background:#d2ff00"></span></button>
+          <button type="button" class="tb-swatch-dot" data-palette-option="cobalt" title="瑞士钴蓝" aria-label="瑞士钴蓝" aria-pressed="false"><span style="background:#2563eb"></span></button>
           <button type="button" class="tb-swatch-dot" data-palette-option="pine" title="森林松青" aria-label="森林松青" aria-pressed="false"><span style="background:#0f766e"></span></button>
           <button type="button" class="tb-swatch-dot" data-palette-option="indigo" title="皇家靛青" aria-label="皇家靛青" aria-pressed="false"><span style="background:#4f46e5"></span></button>
           <button type="button" class="tb-swatch-dot" data-palette-option="leica" title="徕卡朱砂红" aria-label="徕卡朱砂红" aria-pressed="false"><span style="background:#dc2626"></span></button>
@@ -1109,7 +1110,11 @@
               <span>浅色与暗房自动匹配独立光学色阶，即时生效并同步悬浮小窗</span>
             </div>
             <div class="palette-grid" id="paletteOptions" role="radiogroup" aria-label="内置高级配色">
-              <button type="button" class="palette-card is-active" data-palette-option="cobalt" aria-pressed="true">
+              <button type="button" class="palette-card is-active" data-palette-option="olive" aria-pressed="true">
+                <span class="palette-chip" style="--pc-bg:#0d0f0b;--pc-accent:#d2ff00;--pc-ink:#f4f4ed" aria-hidden="true"><i></i></span>
+                <span class="palette-meta"><b>暗橄榄荧光</b><small>家族暗房</small></span>
+              </button>
+              <button type="button" class="palette-card" data-palette-option="cobalt" aria-pressed="false">
                 <span class="palette-chip" style="--pc-bg:#f5f7fb;--pc-accent:#2563eb;--pc-ink:#0f172a" aria-hidden="true"><i></i></span>
                 <span class="palette-meta"><b>瑞士钴蓝</b><small>冷瓷通透</small></span>
               </button>

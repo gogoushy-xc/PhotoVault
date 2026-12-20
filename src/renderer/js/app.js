@@ -32,6 +32,7 @@
 
   const SETTINGS_KEY = 'liubai.settings.v1';
   const PALETTE_LABELS = {
+    olive: '暗橄榄荧光',
     cobalt: '瑞士钴蓝',
     pine: '森林松青',
     indigo: '皇家靛青',
@@ -705,8 +706,8 @@
     const screenWidth = Number(window.screen && window.screen.width) || 0;
     const autoZoom = screenWidth >= 2560 ? 1.2 : screenWidth >= 1920 ? 1.1 : 1;
     return {
-      theme: ['dark', 'light', 'system'].includes(settings.theme) ? settings.theme : 'light',
-      palette: ['cobalt', 'pine', 'indigo', 'leica', 'titanium'].includes(settings.palette) ? settings.palette : 'cobalt',
+      theme: ['dark', 'light', 'system'].includes(settings.theme) ? settings.theme : 'dark',
+      palette: ['olive', 'cobalt', 'pine', 'indigo', 'leica', 'titanium'].includes(settings.palette) ? settings.palette : 'olive',
       sortKey: ['name', 'date', 'size'].includes(settings.sortKey) ? settings.sortKey : 'name',
       sortDir: Number(settings.sortDir) < 0 ? -1 : 1,
       recursive: treePrefsKnown ? Boolean(settings.recursive) : true,
@@ -865,7 +866,7 @@
   function applyPalette(options = {}) {
     const palette = Object.prototype.hasOwnProperty.call(PALETTE_LABELS, state.palette)
       ? state.palette
-      : 'cobalt';
+      : 'olive';
     state.palette = palette;
     document.documentElement.dataset.palette = palette;
     if (options.persist !== false) saveSettings();
@@ -3325,7 +3326,8 @@
       { group: '外观', label: '切换画廊浅白主题', keywords: 'light theme qianse hualang', run: () => setTheme('light') },
       { group: '外观', label: '切换深空暗房主题', keywords: 'dark theme shense anfang', run: () => setTheme('dark') },
       { group: '外观', label: '跟随系统主题', keywords: 'system theme xitong', run: () => setTheme('system') },
-      { group: '外观', label: '配色 · 瑞士钴蓝（默认）', keywords: 'palette cobalt gulancibai ruishi blue', run: () => setPalette('cobalt') },
+      { group: '外观', label: '配色 · 暗橄榄荧光（默认）', keywords: 'palette olive lando neon lime ganlan', run: () => setPalette('olive') },
+      { group: '外观', label: '配色 · 瑞士钴蓝', keywords: 'palette cobalt gulancibai ruishi blue', run: () => setPalette('cobalt') },
       { group: '外观', label: '配色 · 森林松青', keywords: 'palette pine senlin songqing green teal', run: () => setPalette('pine') },
       { group: '外观', label: '配色 · 皇家靛青', keywords: 'palette indigo huangjia dianqing purple', run: () => setPalette('indigo') },
       { group: '外观', label: '配色 · 徕卡朱砂红', keywords: 'palette leica zhusha red camera', run: () => setPalette('leica') },

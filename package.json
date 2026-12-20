@@ -1,6 +1,6 @@
 {
   "name": "liubai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "留白 — 轻快的本地图片浏览器，支持 HEIC、实况照片与连续阅读",
   "main": "src/main/main.js",
   "author": "Personal",
