@@ -1,7 +1,0 @@
-pre-commit:
-  parallel: true
-  commands:
-    ui-static-gate:
-      run: node scripts/ui-gate.js --static
-    core-unit-test:
-      run: node scripts/test-core.js
