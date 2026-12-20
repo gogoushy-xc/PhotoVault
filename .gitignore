@@ -1,0 +1,55 @@
+# 依赖
+node_modules/
+.pnp/
+.pnp.js
+
+# 构建产物
+dist/
+build/
+installer/*.exe
+*.asar
+
+# 测试输出与截图基线（保留 docs/screenshots/ 展示图）
+/screenshots/
+.baseline*/
+e2e-debug.log
+
+# 运行时写入用户目录的缓存，不应入库
+scan-cache.json
+window-state.json
+error.log
+
+# 生成的测试素材
+test-fixtures/generated/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.temp
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.codebuddy/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 大体积第三方二进制（超 GitHub 100MB 限制）
+src-tauri/resources/*.exe
+src-tauri/resources/*.dll
+
+# 本地环境配置（本项目实际没有，留作保险）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+src-tauri/target/
+
+# 本地验收工具与临时协作配置
+.impeccable/
+redlines.json
+release.ps1
+HANDOVER.md

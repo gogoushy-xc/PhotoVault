@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="cobalt">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost https://asset.localhost stream: http://stream.localhost https://stream.localhost file: data: blob:; media-src 'self' asset: http://asset.localhost https://asset.localhost stream: http://stream.localhost https://stream.localhost file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self' file: ipc: http://ipc.localhost asset: http://asset.localhost stream: http://stream.localhost;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>留白</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./redesign-base.css" />
+  <link rel="stylesheet" href="./redesign-ui.css" />
+  <link rel="stylesheet" href="./typography.css" />
+  <link rel="stylesheet" href="./design-linear.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <rect x="4.4" y="4.4" width="23.2" height="23.2" fill="none" stroke="currentColor" stroke-width="1.3" />
+      <path d="M9.4 9.4h9.6v13.2H9.4z" fill="none" stroke="currentColor" stroke-width="1.1" />
+      <circle cx="24" cy="24" r="2.4" fill="var(--accent)" />
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path d="M3.5 7.4A2.5 2.5 0 0 1 6 4.9h3.1a2 2 0 0 1 1.6.8l.9 1.2H18a2.5 2.5 0 0 1 2.5 2.5v7.1A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5V7.4Z" />
+    </symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24">
+      <rect x="3" y="9" width="6" height="6" rx="1" />
+      <rect x="15" y="3" width="6" height="6" rx="1" />
+      <rect x="15" y="15" width="6" height="6" rx="1" />
+      <path d="M9 12h3a1 1 0 0 0 1-1V7a1 1 0 0 1 1-1h1M9 12h3a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h1" />
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <circle cx="8.6" cy="8.6" r="1.5" />
+      <path d="m21 15-4.9-4.9L5 20.9" />
+    </symbol>
+    <symbol id="i-image-plus" viewBox="0 0 24 24">
+      <path d="M20.5 12.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7" />
+      <path d="m3.5 17 4.9-4.9 4.6 4.6 2.4-2.4 4.4 4.4" />
+      <circle cx="16.5" cy="7.5" r="1.3" />
+      <path d="M19 2v6M16 5h6" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.35-4.35" />
+    </symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24">
+      <path d="M8 4v15m-4-4 4 4 4-4M17 20V5m-4 4 4-4 4 4" />
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" />
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6" />
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24">
+      <path d="m18 15-6-6-6 6" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+    </symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.35-4.35M11 8v6M8 11h6" />
+    </symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.35-4.35M8 11h6" />
+    </symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" />
+    </symbol>
+    <symbol id="i-actual" viewBox="0 0 24 24">
+      <rect x="7" y="7" width="10" height="10" rx="1.2" />
+      <path d="M3 8V4.5A1.5 1.5 0 0 1 4.5 3H8M16 3h3.5A1.5 1.5 0 0 1 21 4.5V8M3 16v3.5A1.5 1.5 0 0 0 4.5 21H8M16 21h3.5a1.5 1.5 0 0 0 1.5-1.5V16" />
+    </symbol>
+    <symbol id="i-rotate-cw" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+    </symbol>
+    <symbol id="i-rotate-ccw" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 2.64-6.36M3 3v6h6" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="m8 5 11 7-11 7V5Z" />
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M9 5v14M15 5v14" />
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 7.6v.1" />
+    </symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="5" height="5" rx="1.2" />
+      <path d="M11 5.5h10M11 8h7M3 14h5v5H3zM11 14h10M11 18h7" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1v3.76Z" />
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z" />
+      <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="12" height="12" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M8 6V4.8A1.8 1.8 0 0 1 9.8 3h4.4A1.8 1.8 0 0 1 16 4.8V6M19 6l-.8 13.2a2 2 0 0 1-2 1.8H7.8a2 2 0 0 1-2-1.8L5 6M10 11v5M14 11v5" />
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24">
+      <circle cx="5" cy="12" r="1.2" />
+      <circle cx="12" cy="12" r="1.2" />
+      <circle cx="19" cy="12" r="1.2" />
+    </symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2.5" />
+      <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4 8.5 8.5 0 1 0 20.6 14.2Z" />
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24">
+      <rect x="2.5" y="3.5" width="19" height="13" rx="2" />
+      <path d="M8 21h8M12 16.5V21" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18M6 6l12 12" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m20 6-11 11-5-5" />
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12A9 9 0 0 1 18.5 5.8L21 8M3 21v-5h5M21 3v5h-5" />
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M20 12H4M10 6l-6 6 6 6" />
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h16M14 6l6 6-6 6" />
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24">
+      <path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6" />
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5" />
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 20V4M6 10l6-6 6 6" />
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M4 8.5h3l1.4-2.2A1.5 1.5 0 0 1 9.75 5.5h4.5a1.5 1.5 0 0 1 1.26.8L16.9 8.5H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" />
+      <circle cx="12" cy="13.5" r="3.5" />
+    </symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </symbol>
+    <symbol id="i-hard-drive" viewBox="0 0 24 24">
+      <path d="M21 15.5H3M5 5h14l2 10.5v2A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-2L5 5Z" />
+      <path d="M7 15.5h.01M11 15.5h.01" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.2 2" />
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2.5" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M14 2H6.5A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5V8l-6-6Z" />
+      <path d="M14 2v6h6" />
+    </symbol>
+    <symbol id="i-aperture" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m14.31 8 5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16 3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94" />
+    </symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24">
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </symbol>
+    <symbol id="i-fullscreen-exit" viewBox="0 0 24 24">
+      <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" />
+    </symbol>
+    <symbol id="i-copy-image" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+      <circle cx="12" cy="12.5" r="1" />
+      <path d="m8.5 18.5 3.5-3.5 2.5 2.5 1.5-1.5 3 3" />
+    </symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24">
+      <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16" />
+    </symbol>
+    <symbol id="i-grid-lg" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="8" height="8" />
+      <rect x="13" y="3" width="8" height="8" />
+      <rect x="3" y="13" width="8" height="8" />
+      <rect x="13" y="13" width="8" height="8" />
+    </symbol>
+    <symbol id="i-grid-sm" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="4.5" height="4.5" />
+      <rect x="9.75" y="3" width="4.5" height="4.5" />
+      <rect x="16.5" y="3" width="4.5" height="4.5" />
+      <rect x="3" y="9.75" width="4.5" height="4.5" />
+      <rect x="9.75" y="9.75" width="4.5" height="4.5" />
+      <rect x="16.5" y="9.75" width="4.5" height="4.5" />
+      <rect x="3" y="16.5" width="4.5" height="4.5" />
+      <rect x="9.75" y="16.5" width="4.5" height="4.5" />
+      <rect x="16.5" y="16.5" width="4.5" height="4.5" />
+    </symbol>
+    <symbol id="i-list" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </symbol>
+    <symbol id="i-flip-h" viewBox="0 0 24 24">
+      <path d="M12 4v16M8 7l-5 5 5 5V7zM16 7l5 5-5 5V7z" />
+    </symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24">
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+    </symbol>
+    <symbol id="i-volume-mute" viewBox="0 0 24 24">
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+      <path d="m22 9-6 6M16 9l6 6" />
+    </symbol>
+    <symbol id="i-mini-player" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <rect x="12" y="12" width="7" height="5.5" rx="1" />
+    </symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24">
+      <path d="M21 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6" />
+      <rect x="13" y="13" width="8" height="7" rx="1.5" />
+    </symbol>
+    <symbol id="i-video" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="14" height="14" rx="2.5" />
+      <path d="m17 10 4-2.5v9L17 14" />
+    </symbol>
+    <symbol id="i-return" viewBox="0 0 24 24">
+      <path d="M9 14 4 9l5-5" />
+      <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+    </symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="titlebar" id="titlebar">
+      <div class="tb-left">
+        <div class="brand" id="brandHomeBtn" tabindex="-1" aria-label="留白">
+          <svg class="logo-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+          <span class="brand-text">
+            <b>留白</b>
+          </span>
+        </div>
+        <span class="tb-sep"></span>
+        <button class="tb-btn tb-back-browser" id="backToBrowserBtn" type="button" title="返回目录总览 (Esc)" hidden>
+          <svg class="icon"><use href="#i-arrow-left"></use></svg>
+          <span class="tb-btn-label">浏览</span>
+        </button>
+        <button class="tb-btn primary-ghost" id="openFolderBtn" type="button" title="打开文件夹 (Ctrl+O)">
+          <svg class="icon"><use href="#i-folder"></use></svg>
+          <span class="tb-btn-label">打开</span>
+        </button>
+        <button class="tb-icon" id="openFilesBtn" type="button" title="选择图片或视频 (Ctrl+Shift+O)">
+          <svg class="icon"><use href="#i-image-plus"></use></svg>
+        </button>
+        <button class="tb-icon" id="folderTreeBtn" type="button" title="文件夹结构 (Ctrl+Shift+E)" aria-pressed="false">
+          <svg class="icon"><use href="#i-tree"></use></svg>
+        </button>
+      </div>
+      <div class="tb-center">
+        <div class="tb-title" id="titlebarTitle">本地图片与视频浏览器</div>
+        <div class="search-box" id="searchBox" hidden>
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <input id="searchInput" type="text" placeholder="搜索文件名…" spellcheck="false" autocomplete="off" />
+          <button class="search-clear" id="searchClearBtn" type="button" title="清除搜索" aria-label="清除搜索">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+          <kbd>Esc</kbd>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div class="track-switch tb-track-switch" id="trackSwitch" role="group" aria-label="媒体轨道" hidden>
+          <button type="button" data-track="image" class="active" aria-pressed="true" title="图片轨道">图片</button>
+          <button type="button" data-track="video" aria-pressed="false" title="视频轨道">视频</button>
+        </div>
+        <div class="mode-switch tb-mode-switch" id="modeSwitch" role="group" aria-label="阅读模式">
+          <button type="button" id="modeBtnViewer" data-mode="viewer" class="active" aria-pressed="true" title="单图 / 单视频模式（Tab 循环切换）">单图</button>
+          <button type="button" id="modeBtnFeed" data-mode="feed" aria-pressed="false" title="Feed 流模式（Tab 循环切换）">Feed 流</button>
+          <button type="button" id="modeBtnPager" data-mode="pager" aria-pressed="false" title="漫画翻页模式（仅图片轨道）">漫画翻页</button>
+        </div>
+        <span class="tb-sep tb-mode-sep" aria-hidden="true"></span>
+        <div class="tb-palette-picker" id="paletteQuickPicker" role="group" aria-label="内置高级配色">
+          <button type="button" class="tb-swatch-dot is-active" data-palette-option="cobalt" title="瑞士钴蓝（默认）" aria-label="瑞士钴蓝" aria-pressed="true"><span style="background:#2563eb"></span></button>
+          <button type="button" class="tb-swatch-dot" data-palette-option="pine" title="森林松青" aria-label="森林松青" aria-pressed="false"><span style="background:#0f766e"></span></button>
+          <button type="button" class="tb-swatch-dot" data-palette-option="indigo" title="皇家靛青" aria-label="皇家靛青" aria-pressed="false"><span style="background:#4f46e5"></span></button>
+          <button type="button" class="tb-swatch-dot" data-palette-option="leica" title="徕卡朱砂红" aria-label="徕卡朱砂红" aria-pressed="false"><span style="background:#dc2626"></span></button>
+          <button type="button" class="tb-swatch-dot" data-palette-option="titanium" title="建筑钛灰" aria-label="建筑钛灰" aria-pressed="false"><span style="background:#334155"></span></button>
+        </div>
+        <button class="tb-icon" id="searchBtn" type="button" title="搜索 (Ctrl+F)">
+          <svg class="icon"><use href="#i-search"></use></svg>
+        </button>
+        <button class="tb-icon" id="sortBtn" type="button" title="排序">
+          <svg class="icon"><use href="#i-sort"></use></svg>
+        </button>
+        <button class="tb-icon" id="toolsBtn" type="button" title="工具与模式" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDrawer">
+          <svg class="icon"><use href="#i-sliders"></use></svg>
+        </button>
+        <button class="tb-icon" id="titleMenuBtn" type="button" title="更多" aria-haspopup="menu" aria-expanded="false" aria-controls="titleMenu">
+          <svg class="icon"><use href="#i-more"></use></svg>
+        </button>
+        <span class="window-controls-space" aria-hidden="true"></span>
+        <div class="tauri-win-controls" id="tauriWinControls" hidden>
+          <button class="twc-btn" id="winMinBtn" type="button" title="最小化" aria-label="最小化">
+            <svg viewBox="0 0 10 10"><path d="M1 5h8" stroke="currentColor" stroke-width="1.1" fill="none"/></svg>
+          </button>
+          <button class="twc-btn" id="winMaxBtn" type="button" title="最大化 / 还原" aria-label="最大化或还原">
+            <svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" stroke="currentColor" stroke-width="1.1" fill="none"/></svg>
+          </button>
+          <button class="twc-btn twc-close" id="winCloseBtn" type="button" title="关闭" aria-label="关闭">
+            <svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.1" fill="none"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace" id="workspace" hidden>
+      <div class="folder-panel-backdrop" id="folderPanelBackdrop" hidden></div>
+      <aside class="folder-panel folder-panel-floating" id="folderPanel" aria-label="文件夹结构" hidden>
+        <header class="folder-panel-head">
+          <div class="folder-panel-title">
+            <span class="folder-panel-kicker">目录</span>
+            <h2 id="folderPanelTitle">文件夹</h2>
+          </div>
+          <div class="folder-panel-actions">
+            <button class="icon-btn" id="folderRescanBtn" type="button" title="重新扫描当前文件夹" aria-label="重新扫描当前文件夹">
+              <svg class="icon"><use href="#i-refresh"></use></svg>
+            </button>
+            <button class="icon-btn folder-panel-close" id="folderPanelClose" type="button" title="收起文件夹结构" aria-label="收起文件夹结构">
+              <svg class="icon"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+        </header>
+        <div class="folder-panel-meta">
+          <span id="folderPanelSummary">—</span>
+          <div class="folder-panel-tools">
+            <button id="folderExpandAll" type="button" title="展开全部文件夹">展开</button>
+            <button id="folderCollapseAll" type="button" title="折叠全部文件夹">折叠</button>
+          </div>
+        </div>
+        <div class="folder-scope" id="folderScope" hidden>
+          <span class="folder-scope-kicker">正在看</span>
+          <b id="folderScopeName">—</b>
+          <span class="folder-scope-next" id="folderScopeNext">—</span>
+        </div>
+        <div class="folder-panel-scroll" id="folderPanelScroll">
+          <div class="folder-dual-columns" id="folderDualColumns">
+            <div class="folder-dual-col" data-track-col="image">
+              <div class="folder-dual-head">
+                <span>图片目录</span>
+                <span class="folder-dual-count" id="folderImageColCount">0</span>
+              </div>
+              <div class="folder-tree" id="folderTree" role="tree" aria-label="图片文件夹树"></div>
+            </div>
+            <div class="folder-dual-col" data-track-col="video">
+              <div class="folder-dual-head">
+                <span>视频目录</span>
+                <span class="folder-dual-count" id="folderVideoColCount">0</span>
+              </div>
+              <div class="folder-tree" id="folderTreeVideos" role="tree" aria-label="视频文件夹树"></div>
+            </div>
+          </div>
+        </div>
+        <footer class="folder-panel-foot">
+          <span>列表含子文件夹</span>
+          <button class="toggle" id="folderRecursiveToggle" type="button" role="switch" aria-checked="true" title="包含子文件夹中的图片">
+            <span></span>
+          </button>
+        </footer>
+      </aside>
+
+      <aside class="rail" id="rail" aria-label="图片缩略图">
+        <div class="rail-scroll" id="railScroll">
+          <div class="rail-inner" id="railInner">
+            <div class="rail-window" id="railWindow"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="browser" id="browser" hidden aria-label="本机目录与封面浏览" data-view="large">
+        <aside class="explorer-sidebar" id="explorerSidebar" aria-label="本机文件夹导航">
+          <div class="exp-section">
+            <div class="exp-heading exp-heading-row">
+              <span>常用位置</span>
+              <button class="exp-add-btn" id="explorerAddPinBtn" type="button" title="添加自定义常用文件夹">+ 添加</button>
+            </div>
+            <div class="exp-list" id="explorerPinnedList"></div>
+          </div>
+          <div class="exp-section">
+            <div class="exp-heading">系统目录</div>
+            <div class="exp-list" id="explorerQuickList"></div>
+          </div>
+          <div class="exp-section">
+            <div class="exp-heading">此电脑</div>
+            <div class="exp-list" id="explorerDrivesList"></div>
+          </div>
+        </aside>
+        <div class="explorer-resizer" id="explorerResizer" role="separator" aria-orientation="vertical" aria-label="调整目录栏宽度" title="拖拽调整宽度，双击还原"></div>
+        <div class="browser-main">
+          <div class="browser-progress" id="browserProgress" hidden></div>
+          <header class="browser-bar">
+            <div class="browser-nav-group">
+              <button class="browser-bar-btn" id="browserBackBtn" type="button" title="后退 (Alt+←)" aria-label="后退" disabled>
+                <svg class="icon"><use href="#i-arrow-left"></use></svg>
+              </button>
+              <button class="browser-bar-btn" id="browserForwardBtn" type="button" title="前进 (Alt+→)" aria-label="前进" disabled>
+                <svg class="icon"><use href="#i-arrow-right"></use></svg>
+              </button>
+              <button class="browser-bar-btn" id="browserUpBtn" type="button" title="返回上一级 (Backspace)" aria-label="返回上一级" disabled>
+                <svg class="icon"><use href="#i-arrow-up"></use></svg>
+              </button>
+              <button class="browser-bar-btn" id="browserRefreshBtn" type="button" title="刷新当前目录 (F5)" aria-label="刷新当前目录" disabled>
+                <svg class="icon"><use href="#i-refresh"></use></svg>
+              </button>
+            </div>
+            <div class="browser-path-wrap">
+              <nav class="browser-breadcrumbs" id="browserBreadcrumbs" aria-label="当前路径" title="点击空白处或按 Ctrl+L 编辑路径"></nav>
+              <input class="browser-path-input" id="browserPathInput" type="text" spellcheck="false" autocomplete="off" hidden aria-label="输入或粘贴目录路径" placeholder="输入目录路径并回车…" />
+            </div>
+            <span class="browser-stats" id="browserStats">—</span>
+            <div class="browser-view-switch" id="browserViewSwitch" role="group" aria-label="视图密度">
+              <button type="button" data-view="large" class="active" aria-pressed="true" title="大图视图 (Ctrl+滚轮)">
+                <svg class="icon"><use href="#i-grid-lg"></use></svg>
+                <span>大图</span>
+              </button>
+              <button type="button" data-view="small" aria-pressed="false" title="小图视图 (Ctrl+滚轮)">
+                <svg class="icon"><use href="#i-grid-sm"></use></svg>
+                <span>小图</span>
+              </button>
+              <button type="button" data-view="list" aria-pressed="false" title="列表视图 (Ctrl+滚轮)">
+                <svg class="icon"><use href="#i-list"></use></svg>
+                <span>列表</span>
+              </button>
+            </div>
+            <button class="browser-sort-btn" id="browserSortBtn" type="button" title="排序方式">
+              <svg class="icon"><use href="#i-sort"></use></svg>
+              <span id="browserSortLabel">名称 A → Z</span>
+            </button>
+            <button class="browser-pin-btn" id="browserPinBtn" type="button" aria-pressed="false" title="收藏到左侧常用目录">
+              <svg class="icon"><use href="#i-pin"></use></svg>
+              <span>收藏目录</span>
+            </button>
+          </header>
+          <div class="browser-batch-bar" id="browserBatchBar" hidden role="region" aria-label="批量操作">
+            <span class="browser-batch-count" id="browserBatchCount">已选 0 张</span>
+            <div class="browser-batch-actions">
+              <button class="btn subtle small" id="browserSelectAllBtn" type="button">全选</button>
+              <button class="btn subtle small" id="browserClearSelBtn" type="button">取消选择</button>
+              <button class="btn danger small" id="browserBatchTrashBtn" type="button">
+                <svg class="icon"><use href="#i-trash"></use></svg>
+                移入回收站
+              </button>
+            </div>
+          </div>
+          <div class="browser-scroll" id="browserScroll">
+            <div class="browser-list-head" id="browserListHead" hidden>
+              <span class="blh-thumb"></span>
+              <button type="button" class="blh-col blh-name" data-sort-col="name">名称</button>
+              <span class="blh-col blh-type">类型</span>
+              <button type="button" class="blh-col blh-size" data-sort-col="size">大小</button>
+              <button type="button" class="blh-col blh-date" data-sort-col="date">修改时间</button>
+            </div>
+            <section class="browser-group" id="browserFoldersSection" hidden>
+              <div class="browser-group-label">文件夹</div>
+              <div class="browser-folders-grid" id="browserFoldersGrid"></div>
+            </section>
+            <section class="browser-group" id="browserImagesSection" hidden>
+              <div class="browser-group-label">图片</div>
+              <div class="browser-images-grid" id="browserImagesGrid"></div>
+            </section>
+            <section class="browser-group" id="browserVideosSection" hidden>
+              <div class="browser-group-label">视频</div>
+              <div class="browser-images-grid browser-videos-grid" id="browserVideosGrid"></div>
+            </section>
+            <div class="browser-sentinel" id="browserSentinel" hidden></div>
+            <div class="browser-empty" id="browserEmpty" hidden>
+              <svg class="icon"><use href="#i-folder"></use></svg>
+              <p id="browserEmptyText">这个目录里没有子文件夹或支持的媒体文件</p>
+              <div class="browser-empty-actions" id="browserEmptyActions" hidden>
+                <button class="btn subtle small" id="browserEmptyUpBtn" type="button" hidden>返回上级</button>
+                <button class="btn subtle small" id="browserEmptyUnpinBtn" type="button" hidden>移出收藏</button>
+                <button class="btn subtle small" id="browserEmptyClearFilterBtn" type="button" hidden>清空筛选</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="viewer" id="viewer">
+        <div class="stage" id="stage">
+          <div class="stage-glow" id="stageGlow"></div>
+          <div class="stage-grid"></div>
+          <div class="stage-vignette"></div>
+          <div class="image-box" id="imageBox" hidden>
+            <img class="viewer-image" id="viewerImage" alt="" draggable="false" />
+            <img class="viewer-image viewer-image-buffer" id="viewerImageBuffer" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <div class="viewer-video-stage" id="viewerVideoStage" hidden>
+            <div class="viewer-video-slot" id="viewerVideoSlot"></div>
+            <div class="video-box-zoom-overlay" id="videoBoxZoomOverlay" hidden aria-hidden="true">
+              <div class="video-box-zoom-rect" id="videoBoxZoomRect" hidden></div>
+            </div>
+            <div class="viewer-video-parked" id="viewerVideoParked" hidden>
+              <div class="vvp-icon"><svg class="icon"><use href="#i-mini-player"></use></svg></div>
+              <b>正在悬浮小窗中播放</b>
+              <p id="viewerVideoParkedName">你可以继续浏览其他图片，或随时将画面接回主舞台。</p>
+              <button class="btn subtle small" id="viewerVideoReturnBtn" type="button">
+                <svg class="icon"><use href="#i-return"></use></svg>
+                回到主舞台
+              </button>
+            </div>
+            <div class="viewer-video-error" id="viewerVideoError" hidden>
+              <div class="error-mark" aria-hidden="true"><svg class="icon"><use href="#i-video"></use></svg></div>
+              <b>内置播放器暂不支持此视频编码</b>
+              <p id="viewerVideoErrorText">可能是系统缺少对应 HEVC / 音频解码器，或封装格式不受 WebView2 支持。</p>
+              <div class="vve-actions">
+                <button class="btn primary small" id="viewerVideoSystemBtn" type="button">
+                  <svg class="icon"><use href="#i-external"></use></svg>
+                  使用系统播放器打开
+                </button>
+                <button class="btn subtle small" id="viewerVideoRetryBtn" type="button">重试</button>
+              </div>
+            </div>
+            <div class="video-controls" id="viewerVideoControls" role="region" aria-label="视频播放控制">
+              <button class="vc-btn" id="vcPlayBtn" type="button" title="播放 / 暂停 (Space)" aria-label="播放或暂停">
+                <svg class="icon"><use href="#i-play"></use></svg>
+              </button>
+              <span class="vc-time" id="vcTime">00:00 / 00:00</span>
+              <input class="vc-seek" id="vcSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度" />
+              <button class="vc-btn" id="vcMuteBtn" type="button" title="静音 / 取消静音 (M)" aria-label="静音">
+                <svg class="icon"><use href="#i-volume"></use></svg>
+              </button>
+              <input class="vc-volume" id="vcVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="音量" />
+              <button class="vc-rate" id="vcRateBtn" type="button" title="切换播放倍速 (0.25x–4x)">1x</button>
+              <button class="vc-btn" id="vcLoopBtn" type="button" title="切换循环模式：顺序连播 / 单曲循环 / 播完暂停 (L)" aria-label="循环模式">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              </button>
+              <button class="vc-btn" id="vcTracksBtn" type="button" title="音轨与字幕设置" aria-label="音轨与字幕">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="13" x2="11" y2="13"></line><line x1="14" y1="13" x2="18" y2="13"></line><line x1="6" y1="16" x2="14" y2="16"></line></svg>
+              </button>
+              <button class="vc-btn" id="vcShotBtn" type="button" title="原画截帧保存 (Shift+S)" aria-label="原画截帧">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              </button>
+              <button class="vc-btn" id="vcBoxZoomBtn" type="button" title="画框局部放大 (Z) · 开启后拖拽视频区域框选放大，按 0 复位" aria-label="画框局部放大" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"></path><circle cx="11.5" cy="11.5" r="3.2"></circle><line x1="14" y1="14" x2="16.5" y2="16.5"></line></svg>
+              </button>
+              <button class="vc-zoom-reset" id="vcZoomResetBtn" type="button" title="重置视频缩放至 1.0x (0)" hidden>1.0x ↺</button>
+              <button class="vc-rtx active" id="vcRtxBtn" type="button" aria-pressed="true" title="NVIDIA RTX 超分状态（点击快捷开关 RTX VSR）">RTX 超分</button>
+              <button class="vc-rtx vc-hdr active" id="vcHdrBtn" type="button" aria-pressed="true" title="HDR 状态（点击快捷开关 NVIDIA RTX Video HDR）">HDR 待机</button>
+              <span class="vc-res-badge" id="vcResBadge" hidden></span>
+              <button class="vc-btn" id="vcMiniBtn" type="button" title="弹出全局桌面悬浮小窗（可跨应用置顶播放）" aria-label="全局悬浮小窗">
+                <svg class="icon"><use href="#i-mini-player"></use></svg>
+              </button>
+              <button class="vc-btn" id="vcPipBtn" type="button" title="系统画中画 (PiP)" aria-label="系统画中画">
+                <svg class="icon"><use href="#i-pip"></use></svg>
+              </button>
+              <button class="vc-btn" id="vcFullscreenBtn" type="button" title="全屏 (F)" aria-label="全屏">
+                <svg class="icon"><use href="#i-maximize"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="viewer-loading" id="viewerLoading" hidden>
+            <div class="honey-loader" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <b id="viewerLoadingTitle">正在准备图片</b>
+            <p id="viewerLoadingText">首次解码完成后会缓存到本地</p>
+          </div>
+          <div class="viewer-error" id="viewerError" hidden>
+            <div class="error-mark" aria-hidden="true"><svg class="icon"><use href="#i-image"></use></svg></div>
+            <b>这张图片没能打开</b>
+            <p id="viewerErrorText">文件可能已损坏或格式不受支持。</p>
+            <button class="btn subtle" id="retryImageBtn" type="button" data-action="retry-image">重试</button>
+          </div>
+          <div class="stage-empty" id="stageEmpty" hidden>
+            <svg class="icon"><use href="#i-image"></use></svg>
+            <p>这一组里没有可显示的图片</p>
+            <div class="empty-actions" id="viewerEmptyActions" hidden>
+              <button class="btn subtle small" id="emptyShowAllBtn" type="button" hidden>显示全部图片</button>
+              <button class="btn subtle small" id="emptyIncludeBtn" type="button" hidden>包含子文件夹</button>
+              <button class="btn subtle small" id="emptyClearSearchBtn" type="button" hidden>清空搜索</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewer-topbar">
+          <div class="vt-left">
+            <span class="file-index" id="fileIndex">01</span>
+            <div class="vt-text">
+              <h1 id="fileName">—</h1>
+              <p id="fileSub">—</p>
+            </div>
+          </div>
+          <div class="vt-right" id="fileBadges"></div>
+        </div>
+
+        <button class="stage-nav prev" id="stagePrevBtn" type="button" title="上一张 (←)" aria-label="上一张">
+          <svg class="icon"><use href="#i-chevron-left"></use></svg>
+        </button>
+        <button class="stage-nav next" id="stageNextBtn" type="button" title="下一张 (→)" aria-label="下一张">
+          <svg class="icon"><use href="#i-chevron-right"></use></svg>
+        </button>
+
+        <button class="rail-handle" id="railHandle" type="button" title="缩略图" aria-label="显示缩略图" aria-controls="rail" aria-expanded="false" hidden>
+          <svg class="icon"><use href="#i-image"></use></svg>
+          <span>缩略图</span>
+        </button>
+
+        <button class="live-fab" id="liveFab" type="button" hidden title="播放实况照片 (L)">
+          <span class="live-fab-icon"><svg class="icon"><use href="#i-play"></use></svg></span>
+          <span class="live-fab-label">实况照片<small>点击播放</small></span>
+        </button>
+
+        <div class="live-overlay" id="liveOverlay" hidden>
+          <div class="live-panel">
+            <header class="live-head">
+              <div>
+                <span class="live-kicker">实况照片</span>
+                <b id="liveFileName">—</b>
+              </div>
+              <button class="icon-btn" id="liveCloseBtn" type="button" title="关闭实况 (Esc)" aria-label="关闭实况">
+                <svg class="icon"><use href="#i-x"></use></svg>
+              </button>
+            </header>
+            <video id="livePlayer" playsinline controls preload="metadata"></video>
+            <p class="live-error" id="liveError" hidden>视频轨无法播放，可能缺少对应的 MOV 文件或系统解码器。</p>
+          </div>
+        </div>
+      </main>
+
+      <section class="feed" id="feed" hidden aria-label="连续阅读">
+        <div class="feed-scroll" id="feedScroll">
+          <div class="feed-inner">
+            <header class="feed-head">
+              <div class="feed-eyebrow"><span class="eyebrow-dot"></span>连续阅读 · 长卷</div>
+              <h2 id="feedTitle">图片</h2>
+              <div class="feed-head-meta">
+                <span id="feedSub">—</span>
+                <button class="feed-sort-btn" id="feedSortBtn" type="button" title="排序">
+                  <svg class="icon"><use href="#i-sort"></use></svg>
+                  <span id="feedSortLabel">名称 A → Z</span>
+                </button>
+              </div>
+            </header>
+            <div class="feed-list" id="feedList"></div>
+            <div class="feed-empty" id="feedEmpty" hidden>
+              <div class="empty-orbit"><svg class="icon"><use href="#i-search"></use></svg></div>
+              <b>这一组里没有可显示的图片</b>
+              <p>清空搜索或目录筛选，或把子文件夹包含进来。</p>
+              <div class="feed-empty-actions" id="feedEmptyActions">
+                <button class="btn subtle" id="feedClearSearch" type="button">清空搜索</button>
+                <button class="btn subtle" id="feedEmptyAllBtn" type="button" hidden>显示全部图片</button>
+                <button class="btn subtle" id="feedEmptyIncludeBtn" type="button" hidden>包含子文件夹</button>
+              </div>
+            </div>
+            <footer class="feed-end" id="feedEnd" hidden>
+              <div class="feed-end-rule"></div>
+              <p class="feed-end-kicker">本章读完</p>
+              <p class="feed-end-count"><b id="feedEndCount">0</b> 张</p>
+              <div class="feed-next" id="feedNextChapter" hidden>
+                <span class="feed-next-label">下一章</span>
+                <b id="feedNextName">—</b>
+                <button class="btn subtle small" id="feedNextBtn" type="button">继续 <kbd>]</kbd></button>
+              </div>
+              <button class="btn text" id="feedBackTop" type="button">
+                <svg class="icon"><use href="#i-arrow-up"></use></svg>
+                回到开头
+              </button>
+            </footer>
+          </div>
+        </div>
+        <aside class="feed-ruler" id="feedRuler" aria-hidden="true">
+          <span class="feed-ruler-track"></span>
+          <span class="feed-ruler-ticks" id="feedRulerTicks"></span>
+          <span class="feed-ruler-mark" id="feedRulerMark"></span>
+        </aside>
+        <div class="feed-coach" id="feedCoach" hidden>
+          <span>滚轮 / J K 向下</span>
+          <span>双击图片原位放大</span>
+          <span>读完自动接力下一目录</span>
+        </div>
+        <div class="feed-hud">
+          <span class="feed-readline"><span id="feedProgress"></span></span>
+          <button class="feed-now" id="feedNowBtn" type="button" title="查看当前图片">
+            <span class="feed-now-index" id="feedNowIndex">#001</span>
+            <span class="feed-now-name" id="feedNowName">—</span>
+          </button>
+          <div class="feed-counter"><b id="feedCurrent">1</b><span class="feed-counter-sep">/</span><span id="feedTotal">0</span></div>
+          <div class="feed-hud-tools">
+            <button class="feed-hud-btn" id="feedMoreBtn" type="button" title="当前图片操作" aria-label="当前图片操作">
+              <svg class="icon"><use href="#i-more"></use></svg>
+            </button>
+            <button class="feed-hud-btn" id="feedTopBtn" type="button" title="回到开头" aria-label="回到开头">
+              <svg class="icon"><use href="#i-arrow-up"></use></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pager" id="pager" hidden aria-label="翻页阅读">
+        <div class="pager-stage" id="pagerStage">
+          <div class="pager-frame" id="pagerFrame" hidden>
+            <img class="pager-image" id="pagerImage" alt="" draggable="false" />
+            <img class="pager-image pager-image-second" id="pagerImageSecond" alt="" draggable="false" hidden />
+          </div>
+          <div class="pager-video-card" id="pagerVideoCard" hidden>
+            <div class="pvc-poster" id="pagerVideoPoster">
+              <img id="pagerVideoThumb" alt="" hidden />
+              <div class="pvc-fallback"><svg class="icon"><use href="#i-video"></use></svg></div>
+              <span class="pvc-badge" id="pagerVideoBadge">VIDEO</span>
+            </div>
+            <div class="pvc-meta">
+              <b id="pagerVideoTitle">—</b>
+              <p id="pagerVideoSub">视频文件 · 点击在单图播放或弹出悬浮小窗</p>
+            </div>
+            <div class="pvc-actions">
+              <button class="btn primary small" id="pagerVideoPlayBtn" type="button">
+                <svg class="icon"><use href="#i-play"></use></svg>
+                单图播放
+              </button>
+              <button class="btn subtle small" id="pagerVideoMiniBtn" type="button">
+                <svg class="icon"><use href="#i-mini-player"></use></svg>
+                悬浮小窗
+              </button>
+            </div>
+          </div>
+          <div class="pager-loading" id="pagerLoading" hidden>
+            <div class="honey-loader" aria-hidden="true"><span></span><span></span><span></span></div>
+            <b>正在准备这一页</b>
+          </div>
+          <div class="pager-message" id="pagerMessage" hidden>
+            <svg class="icon"><use href="#i-image"></use></svg>
+            <b id="pagerMessageTitle">这一页没能打开</b>
+            <p id="pagerMessageText">文件可能已损坏或格式不受支持。</p>
+            <div class="pager-message-actions">
+              <button class="btn subtle small" id="pagerRetryBtn" type="button">重试</button>
+              <button class="btn subtle small" id="pagerViewerBtn" type="button">回到单图</button>
+            </div>
+          </div>
+          <button class="pager-edge prev" id="pagerPrevEdge" type="button" aria-label="上一页">
+            <svg class="icon"><use href="#i-chevron-left"></use></svg>
+          </button>
+          <button class="pager-edge next" id="pagerNextEdge" type="button" aria-label="下一页">
+            <svg class="icon"><use href="#i-chevron-right"></use></svg>
+          </button>
+          <header class="pager-top" id="pagerTop">
+            <div class="pager-heading">
+              <span class="pager-kicker" id="pagerKicker">翻页阅读 · 双页对开</span>
+              <h2 id="pagerTitle">图片</h2>
+              <p id="pagerMeta">—</p>
+            </div>
+            <div class="pager-controls">
+              <button class="pager-direction" id="pagerLayoutBtn" type="button" title="切换双页 / 单页 (P)" aria-pressed="true">
+                <span id="pagerLayoutLabel">双页</span>
+              </button>
+              <button class="pager-direction" id="pagerCoverBtn" type="button" title="封面单独居中 (C)" aria-pressed="false">
+                <span>封面单页</span>
+              </button>
+              <button class="pager-direction" id="pagerDirectionBtn" type="button" title="切换翻页方向 (D)" aria-label="切换翻页方向">
+                <span id="pagerDirectionLabel">左 → 右</span>
+              </button>
+            </div>
+          </header>
+          <div class="pager-hud" id="pagerHud">
+            <span class="pager-progress"><span id="pagerProgress"></span></span>
+            <span class="pager-count" id="pagerCount" aria-live="polite">01 / 01</span>
+            <span class="pager-name" id="pagerName">—</span>
+            <span class="pager-hint" id="pagerHint">边缘点击 / ← → 翻页 · 双击缩放 · D 换向</span>
+          </div>
+        </div>
+      </section>
+
+        <div class="viewer-bottombar">
+          <div class="dock-track" id="dockTrack" hidden>
+            <div class="dock-track-rail"><i id="dockTrackDot"></i></div>
+            <span class="dock-track-tip" id="dockTrackTip">1 / 8</span>
+          </div>
+          <div class="viewer-bottombar-left">
+            <span class="count-pill" id="viewerCount">01 / 01</span>
+            <span class="format-pill" id="viewerFormat">—</span>
+          </div>
+          <span class="slideshow-progress" id="slideshowProgress"></span>
+        </div>
+
+
+      <aside class="info-panel" id="infoPanel" aria-label="图片信息">
+        <div class="info-inner">
+          <header class="info-head">
+            <div>
+              <h2>图片信息</h2>
+            </div>
+            <button class="icon-btn" id="infoCloseBtn" type="button" title="关闭信息面板 (I)" aria-label="关闭信息面板">
+              <svg class="icon"><use href="#i-x"></use></svg>
+            </button>
+          </header>
+          <div class="info-preview-wrap">
+            <div class="info-preview-fallback" id="infoPreviewFallback">
+              <svg class="icon"><use href="#i-image"></use></svg>
+            </div>
+            <img id="infoPreview" alt="" hidden />
+            <span class="info-format-badge" id="infoFormatBadge">—</span>
+          </div>
+          <div class="info-body" id="infoBody"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="welcome welcome-explorer" id="welcome" aria-label="留白主页">
+      <div class="home-shell">
+        <aside class="home-sidebar" aria-label="快速导航">
+          <div class="home-brand">
+            <span class="home-brand-title">留白</span>
+            <span class="home-brand-sub">图片与视频</span>
+          </div>
+          <div class="home-nav-group">
+            <div class="home-nav-head">
+              <span>常用位置</span>
+              <button class="exp-add-btn" id="homeAddPinBtn" type="button" title="添加常用文件夹（支持本地与 NAS 路径）">+ 添加</button>
+            </div>
+            <div class="home-nav-list" id="homeSidebarPinned"></div>
+          </div>
+          <div class="home-nav-group">
+            <div class="home-nav-head"><span>此电脑</span></div>
+            <div class="home-nav-list" id="homeSidebarDrives"></div>
+          </div>
+          <div class="home-sidebar-foot">
+            <button class="wl-textbtn" id="shortcutsBtn" type="button">快捷键</button>
+            <span class="wl-foot-rule"></span>
+            <button class="wl-textbtn" id="welcomeDemoBtn" type="button">演示图库</button>
+          </div>
+        </aside>
+
+        <div class="home-main">
+          <header class="home-toolbar">
+            <form class="home-path-form" id="homePathForm" autocomplete="off">
+              <svg class="icon home-path-icon"><use href="#i-folder"></use></svg>
+              <input id="homePathInput" class="home-path-input" type="text" placeholder="输入或粘贴本地 / NAS 路径，例如 \\192.168.1.10\Photos 按回车直达…" spellcheck="false" />
+              <button class="home-path-go" type="submit" title="进入该目录">前往</button>
+            </form>
+            <div class="home-toolbar-actions">
+              <button class="btn primary small" id="welcomeOpenFolder" type="button">
+                <svg class="icon"><use href="#i-folder"></use></svg>
+                打开文件夹
+              </button>
+              <button class="btn ghost small" id="welcomeOpenFiles" type="button">
+                <svg class="icon"><use href="#i-image-plus"></use></svg>
+                打开文件
+              </button>
+              <button class="btn ghost small" id="welcomeBrowseBtn" type="button">
+                <svg class="icon"><use href="#i-hard-drive"></use></svg>
+                资源管理器
+              </button>
+            </div>
+          </header>
+
+          <div class="home-scroll">
+            <section class="home-section" id="homePinnedSection">
+              <div class="home-section-head">
+                <h2>常用位置</h2>
+                <button class="text-action" id="homeAddPinCardBtn" type="button">+ 添加文件夹</button>
+              </div>
+              <div class="home-cards-grid" id="homePinnedGrid"></div>
+            </section>
+
+            <section class="home-section recents-section" id="recentsSection" hidden>
+              <div class="home-section-head">
+                <h2>最近访问</h2>
+                <button class="text-action" id="clearRecentsBtn" type="button">清除记录</button>
+              </div>
+              <div class="home-cards-grid recents" id="recentsList"></div>
+            </section>
+
+            <section class="home-section" id="homeDrivesSection">
+              <div class="home-section-head">
+                <h2>此电脑 · 设备与驱动器</h2>
+              </div>
+              <div class="home-drives-grid" id="homeDrivesGrid"></div>
+            </section>
+
+            <p class="home-drop-hint">提示：双击文件夹进入目录，也可直接将图片、视频或文件夹拖入窗口。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="immersive-bar" id="immersiveBar" role="toolbar" aria-label="全屏导航">
+    <button class="immersive-btn immersive-back" id="immersiveHomeBtn" type="button" title="退出全屏并返回目录总览" aria-label="返回目录总览">
+      <svg class="icon"><use href="#i-arrow-left"></use></svg>
+      <span>浏览</span>
+    </button>
+    <span class="immersive-sep" aria-hidden="true"></span>
+    <div class="immersive-modes" id="immersiveModes" role="group" aria-label="切换阅读模式">
+      <button type="button" data-mode="viewer" class="active" aria-pressed="true" title="单图模式 (Tab)">单图</button>
+      <button type="button" data-mode="feed" aria-pressed="false" title="Feed 流 (Tab)">Feed 流</button>
+      <button type="button" data-mode="pager" aria-pressed="false" title="漫画翻页 (Tab)">翻页</button>
+    </div>
+    <span class="immersive-sep" aria-hidden="true"></span>
+    <button class="immersive-btn" id="immersiveToolsBtn" type="button" title="图片工具" aria-label="图片工具" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDrawer">
+      <svg class="icon"><use href="#i-sliders"></use></svg>
+    </button>
+    <button class="immersive-exit" id="immersiveExitBtn" type="button" title="退出全屏 (Esc)" aria-label="退出全屏">
+      <svg class="icon"><use href="#i-fullscreen-exit"></use></svg>
+    </button>
+  </div>
+
+  <div class="scan-overlay" id="scanOverlay" hidden>
+    <div class="scan-card">
+      <div class="honey-loader" aria-hidden="true"><span></span><span></span><span></span></div>
+      <b id="scanTitle">正在整理图库</b>
+      <p id="scanText">读取文件夹中的图片…</p>
+      <div class="scan-live">
+        <span class="scan-stats" id="scanStats" aria-live="polite">正在枚举目录…</span>
+        <span class="scan-path" id="scanPath"></span>
+      </div>
+      <button class="btn subtle small scan-cancel" id="scanCancelBtn" type="button">取消扫描</button>
+    </div>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-target">
+      <div class="drop-mark"><svg><use href="#i-logo"></use></svg></div>
+      <b>松开，交给留白</b>
+      <p>支持图片、视频文件或整个文件夹</p>
+    </div>
+  </div>
+
+  <div class="popover" id="sortPopover" hidden role="dialog" aria-label="排序">
+    <div class="popover-label">排序方式</div>
+    <button class="popover-item" type="button" data-sort="name">
+      <span>名称</span><span class="popover-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+    </button>
+    <button class="popover-item" type="button" data-sort="date">
+      <span>修改日期</span><span class="popover-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+    </button>
+    <button class="popover-item" type="button" data-sort="size">
+      <span>文件大小</span><span class="popover-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+    </button>
+    <button class="popover-item" type="button" data-sortdir>
+      <span>排序方向</span><span id="sortDirLabel" class="popover-value">升序</span>
+    </button>
+  </div>
+
+  <div class="tools-drawer" id="toolsDrawer" hidden role="region" aria-label="媒体工具">
+    <div class="viewer-toolbar" id="viewerToolbar" role="toolbar" aria-label="媒体工具">
+      <button class="tool-btn" type="button" data-action="zoom-out" data-zoom-op data-image-only title="缩小 (-)">
+        <svg class="icon"><use href="#i-minus"></use></svg>
+      </button>
+      <button class="tool-btn zoom-label" id="zoomLabel" type="button" data-action="toggle-zoom" data-viewer-only data-image-only title="点击切换 适应 / 100%">适应</button>
+      <button class="tool-btn" type="button" data-action="zoom-in" data-zoom-op data-image-only title="放大 (+)">
+        <svg class="icon"><use href="#i-plus"></use></svg>
+      </button>
+      <span class="toolbar-sep" data-zoom-op data-image-only></span>
+      <button class="tool-btn" id="fitBtn" type="button" data-action="fit" data-zoom-op data-image-only title="适应窗口 (0)">
+        <svg class="icon"><use href="#i-fit"></use></svg>
+      </button>
+      <button class="tool-btn" id="actualBtn" type="button" data-action="actual" data-zoom-op data-image-only title="实际大小 (1)">
+        <svg class="icon"><use href="#i-actual"></use></svg>
+      </button>
+      <span class="toolbar-sep" data-viewer-only data-image-only></span>
+      <button class="tool-btn" type="button" data-action="rotate-left" data-viewer-only title="向左旋转 (Shift+R)">
+        <svg class="icon"><use href="#i-rotate-ccw"></use></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="rotate-right" data-viewer-only title="向右旋转 (R)">
+        <svg class="icon"><use href="#i-rotate-cw"></use></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="flip-h" data-viewer-only title="水平翻转 (H)">
+        <svg class="icon"><use href="#i-flip-h"></use></svg>
+      </button>
+      <span class="toolbar-sep" data-viewer-only></span>
+      <button class="tool-btn" id="slideshowBtn" type="button" data-action="slideshow" data-viewer-only data-image-only title="幻灯片 (S)">
+        <svg class="icon"><use href="#i-play"></use></svg>
+      </button>
+      <button class="tool-btn" id="infoBtn" type="button" data-action="info" data-viewer-only title="图片信息 (I)">
+        <svg class="icon"><use href="#i-info"></use></svg>
+      </button>
+      <span class="toolbar-sep" data-zoom-op data-image-only></span>
+      <button class="tool-btn" type="button" data-action="feed-top" data-feed-only title="回到开头">
+        <svg class="icon"><use href="#i-arrow-up"></use></svg>
+        <span class="tool-label">回到开头</span>
+      </button>
+      <button class="tool-btn" id="fullscreenBtn" type="button" title="全屏 (F)" aria-label="进入全屏" aria-pressed="false">
+        <svg class="icon"><use href="#i-maximize"></use></svg>
+        <span class="tool-label">全屏</span>
+      </button>
+      <button class="tool-btn" id="moreBtn" type="button" data-action="more" title="当前图片更多操作">
+        <svg class="icon"><use href="#i-more"></use></svg>
+        <span class="tool-label">当前图操作</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="title-menu" id="titleMenu" hidden role="menu" aria-label="更多">
+    <div class="popover-label">主题</div>
+    <button class="menu-item" id="quickThemeBtn" type="button" role="menuitem">
+      <svg class="icon"><use href="#i-moon"></use></svg>
+      <span id="quickThemeLabel">切换为深空暗房</span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="popover-label">窗口</div>
+    <button class="menu-item" id="pinBtn" type="button" role="menuitem" aria-pressed="false">
+      <svg class="icon"><use href="#i-pin"></use></svg>
+      <span>窗口置顶</span>
+      <span class="menu-state" id="pinMenuState">关</span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="popover-label">留白</div>
+    <button class="menu-item" id="welcomeMenuBtn" type="button" role="menuitem" hidden>
+      <svg class="icon"><use href="#i-home"></use></svg>
+      <span>返回欢迎页</span>
+    </button>
+    <button class="menu-item" id="shortcutsMenuBtn" type="button" role="menuitem">
+      <svg class="icon"><use href="#i-keyboard"></use></svg>
+      <span>快捷键</span>
+      <kbd>?</kbd>
+    </button>
+    <button class="menu-item" id="settingsBtn" type="button" role="menuitem">
+      <svg class="icon"><use href="#i-settings"></use></svg>
+      <span>设置</span>
+      <kbd>Ctrl ,</kbd>
+    </button>
+  </div>
+
+  <div class="context-menu" id="contextMenu" hidden role="menu">
+    <button class="menu-item" type="button" data-action="open-viewer" data-feed-only><svg class="icon"><use href="#i-image"></use></svg><span>在单图中查看</span><kbd>Enter</kbd></button>
+    <div class="menu-sep" data-feed-only></div>
+    <button class="menu-item" type="button" data-action="live" data-viewer-only data-live-only><svg class="icon"><use href="#i-play"></use></svg><span>播放实况照片</span><kbd>L</kbd></button>
+    <div class="menu-sep" data-viewer-only data-live-only></div>
+    <button class="menu-item" type="button" data-action="video-mini" data-video-only><svg class="icon"><use href="#i-mini-player"></use></svg><span>在悬浮小窗中播放</span></button>
+    <button class="menu-item" type="button" data-action="video-box-zoom" data-video-only><svg class="icon"><use href="#i-scan"></use></svg><span>画框局部放大</span><kbd>Z</kbd></button>
+    <button class="menu-item" type="button" data-action="video-screenshot" data-video-only><svg class="icon"><use href="#i-image"></use></svg><span>原画截帧保存</span><kbd>⇧S</kbd></button>
+    <button class="menu-item" type="button" data-action="video-tracks" data-video-only><svg class="icon"><use href="#i-sliders"></use></svg><span>音轨与字幕设置</span></button>
+    <button class="menu-item" type="button" data-action="open-system-player" data-video-only><svg class="icon"><use href="#i-external"></use></svg><span>使用系统播放器打开</span></button>
+    <div class="menu-sep" data-video-only></div>
+    <button class="menu-item" type="button" data-action="fit" data-viewer-only data-image-only><svg class="icon"><use href="#i-fit"></use></svg><span>适应窗口</span><kbd>0</kbd></button>
+    <button class="menu-item" type="button" data-action="actual" data-viewer-only data-image-only><svg class="icon"><use href="#i-actual"></use></svg><span>实际大小</span><kbd>1</kbd></button>
+    <button class="menu-item" type="button" data-action="fit-width" data-viewer-only data-image-only><svg class="icon"><use href="#i-maximize"></use></svg><span>适应宽度</span><kbd>2</kbd></button>
+    <div class="menu-sep" data-viewer-only data-image-only></div>
+    <button class="menu-item" type="button" data-action="rotate-right" data-viewer-only><svg class="icon"><use href="#i-rotate-cw"></use></svg><span>向右旋转</span><kbd>R</kbd></button>
+    <button class="menu-item" type="button" data-action="rotate-left" data-viewer-only><svg class="icon"><use href="#i-rotate-ccw"></use></svg><span>向左旋转</span><kbd>⇧R</kbd></button>
+    <button class="menu-item" type="button" data-action="flip-h" data-viewer-only><svg class="icon"><use href="#i-flip-h"></use></svg><span>水平翻转</span><kbd>H</kbd></button>
+    <div class="menu-sep" data-viewer-only></div>
+    <button class="menu-item" type="button" data-action="copy-image" data-image-only><svg class="icon"><use href="#i-copy-image"></use></svg><span>复制图片</span></button>
+    <button class="menu-item" type="button" data-action="copy-path"><svg class="icon"><use href="#i-copy"></use></svg><span>复制文件路径</span></button>
+    <button class="menu-item" type="button" data-action="show"><svg class="icon"><use href="#i-folder"></use></svg><span>在资源管理器中显示</span></button>
+    <button class="menu-item" type="button" data-action="rescan"><svg class="icon"><use href="#i-refresh"></use></svg><span>重新扫描当前文件夹</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" type="button" data-action="info"><svg class="icon"><use href="#i-info"></use></svg><span>图片信息</span><kbd>I</kbd></button>
+    <button class="menu-item" type="button" data-action="fullscreen"><svg class="icon"><use href="#i-maximize"></use></svg><span>全屏</span><kbd>F</kbd></button>
+    <button class="menu-item" type="button" data-action="pin"><svg class="icon"><use href="#i-pin"></use></svg><span>窗口置顶</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" type="button" data-action="trash"><svg class="icon"><use href="#i-trash"></use></svg><span>移入回收站</span><kbd>Del</kbd></button>
+  </div>
+
+  <div class="context-menu folder-context-menu" id="folderContextMenu" hidden role="menu" aria-label="文件夹操作">
+    <button class="menu-item" type="button" data-folder-action="open"><svg class="icon"><use href="#i-folder"></use></svg><span>打开此目录</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" type="button" data-folder-action="viewer"><svg class="icon"><use href="#i-image"></use></svg><span>以单图打开</span></button>
+    <button class="menu-item" type="button" data-folder-action="feed"><svg class="icon"><use href="#i-feed"></use></svg><span>以连续阅读打开</span></button>
+    <button class="menu-item" type="button" data-folder-action="pager"><svg class="icon"><use href="#i-maximize"></use></svg><span>以翻页阅读打开</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" type="button" data-folder-action="pin"><svg class="icon"><use href="#i-pin"></use></svg><span>收藏到常用目录</span></button>
+    <button class="menu-item" type="button" data-folder-action="show"><svg class="icon"><use href="#i-external"></use></svg><span>在资源管理器中显示</span></button>
+  </div>
+
+  <div class="modal-layer" id="settingsModal" hidden>
+    <div class="modal-backdrop" data-close="settings"></div>
+    <div class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="modal-head">
+        <div>
+          <h2 id="settingsTitle">设置</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="settings" title="关闭" aria-label="关闭设置">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <section class="setting-group">
+          <div class="setting-heading"><span class="setting-index">01</span><div><h3>外观</h3></div></div>
+          <div class="theme-options">
+            <button type="button" class="theme-option" data-theme-option="light"><span class="theme-swatch swatch-light" aria-hidden="true"></span><span>画廊浅白</span></button>
+            <button type="button" class="theme-option" data-theme-option="dark"><span class="theme-swatch swatch-dark" aria-hidden="true"></span><span>深空暗房</span></button>
+            <button type="button" class="theme-option" data-theme-option="system"><span class="theme-swatch swatch-system" aria-hidden="true"></span><span>跟随系统</span></button>
+          </div>
+          <div class="palette-section">
+            <div class="palette-section-head">
+              <b>内置高级配色</b>
+              <span>浅色与暗房自动匹配独立光学色阶，即时生效并同步悬浮小窗</span>
+            </div>
+            <div class="palette-grid" id="paletteOptions" role="radiogroup" aria-label="内置高级配色">
+              <button type="button" class="palette-card is-active" data-palette-option="cobalt" aria-pressed="true">
+                <span class="palette-chip" style="--pc-bg:#f5f7fb;--pc-accent:#2563eb;--pc-ink:#0f172a" aria-hidden="true"><i></i></span>
+                <span class="palette-meta"><b>瑞士钴蓝</b><small>冷瓷通透</small></span>
+              </button>
+              <button type="button" class="palette-card" data-palette-option="pine" aria-pressed="false">
+                <span class="palette-chip" style="--pc-bg:#f4f7f6;--pc-accent:#0f766e;--pc-ink:#0f241d" aria-hidden="true"><i></i></span>
+                <span class="palette-meta"><b>森林松青</b><small>柔和耐看</small></span>
+              </button>
+              <button type="button" class="palette-card" data-palette-option="indigo" aria-pressed="false">
+                <span class="palette-chip" style="--pc-bg:#f6f7fc;--pc-accent:#4f46e5;--pc-ink:#121629" aria-hidden="true"><i></i></span>
+                <span class="palette-meta"><b>皇家靛青</b><small>精密秩序</small></span>
+              </button>
+              <button type="button" class="palette-card" data-palette-option="leica" aria-pressed="false">
+                <span class="palette-chip" style="--pc-bg:#f7f7f8;--pc-accent:#dc2626;--pc-ink:#141417" aria-hidden="true"><i></i></span>
+                <span class="palette-meta"><b>徕卡朱砂红</b><small>光学克制</small></span>
+              </button>
+              <button type="button" class="palette-card" data-palette-option="titanium" aria-pressed="false">
+                <span class="palette-chip" style="--pc-bg:#f4f5f6;--pc-accent:#334155;--pc-ink:#111315" aria-hidden="true"><i></i></span>
+                <span class="palette-meta"><b>建筑钛灰</b><small>零偏校色</small></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <div class="setting-heading"><span class="setting-index">02</span><div><h3>阅读</h3></div></div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>列表包含子文件夹</b><span>目录结构始终会被嗅探；关闭后，右侧媒体列表只显示当前层级。</span></div>
+            <button class="toggle" id="settingsRecursiveToggle" type="button" role="switch" aria-checked="true">
+              <span></span>
+            </button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>本文件夹看完自动进入下一文件夹</b><span>在单图/单视频、Feed 流或漫画翻页到末尾时，自动接力到下一个同类型文件夹。</span></div>
+            <button class="toggle" id="settingsAutoNextFolderToggle" type="button" role="switch" aria-checked="true">
+              <span></span>
+            </button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>NVIDIA RTX 超分直通</b><span>播放视频时移除圆角与阴影滤镜以保持硬件叠加层直通（需在 NVIDIA 控制面板开启 RTX 视频增强）。</span></div>
+            <button class="toggle" id="settingsRtxVsrToggle" type="button" role="switch" aria-checked="true">
+              <span></span>
+            </button>
+          </div>
+          <div class="setting-row setting-row-stack" id="settingsRtxThresholdRow">
+            <div class="setting-copy"><b>RTX 超分触发分辨率</b><span>仅对低于所选档位的 8-bit SDR 视频开启硬件超分（1080p 以下推荐 ≤ 1080p）。</span></div>
+            <div class="theme-options theme-options-compact" id="rtxThresholdOptions" role="group" aria-label="RTX 超分触发分辨率">
+              <button type="button" class="theme-option" data-rtx-threshold="720">≤ 720p</button>
+              <button type="button" class="theme-option" data-rtx-threshold="1080">≤ 1080p</button>
+              <button type="button" class="theme-option" data-rtx-threshold="1440">≤ 2K</button>
+              <button type="button" class="theme-option" data-rtx-threshold="all">全部</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>原生 HDR 直通（默认开）</b><span>播放 10-bit HDR10 / HLG / 杜比视界原片时直接点亮屏幕 HDR（不与 RTX 超分叠加，防止色深截断或紫屏）；系统未开 HDR 时自动安全色调映射。</span></div>
+            <button class="toggle" id="settingsHdrPassthroughToggle" type="button" role="switch" aria-checked="true">
+              <span></span>
+            </button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>NVIDIA RTX Video HDR（默认关 · SDR 转 HDR）</b><span>将 8-bit 普通 SDR 视频实时转为 HDR，可与 RTX 超分同时生效（需系统与 NVIDIA App 开启 HDR，也可点底栏 HDR 胶囊一键切换）。</span></div>
+            <button class="toggle" id="settingsRtxHdrToggle" type="button" role="switch" aria-checked="false">
+              <span></span>
+            </button>
+          </div>
+          <div class="setting-row setting-row-stack" id="settingsScaleQualityRow">
+            <div class="setting-copy"><b>画质缩放引擎</b><span>均衡模式轻快省电；极致锐利启用 EWA Lanczos 抗振铃与高精度色度上采样，提升 1080p / HDR 原片锐度。</span></div>
+            <div class="theme-options theme-options-compact" role="group" aria-label="画质缩放引擎">
+              <button type="button" class="theme-option is-active" data-scale-quality="balanced" aria-pressed="true">均衡</button>
+              <button type="button" class="theme-option" data-scale-quality="sharp" aria-pressed="false">极致锐利</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>单图滚轮行为</b><span>默认滚轮切图、Ctrl+滚轮缩放；切为「缩放图片」后直接滚轮缩放。</span></div>
+            <div class="theme-options theme-options-compact">
+              <button type="button" class="theme-option" data-wheel-option="nav">切换图片</button>
+              <button type="button" class="theme-option" data-wheel-option="zoom">缩放图片</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>幻灯片间隔</b><span>自动播放时每张停留的时间。</span></div>
+            <div class="range-wrap">
+              <input type="range" id="slideshowRange" min="2" max="10" step="1" value="4" />
+              <output id="slideshowRangeOut">4 秒</output>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>界面缩放</b><span>放大整个界面；Ctrl + / Ctrl − 调整，Ctrl 0 还原。</span></div>
+            <div class="zoom-stepper">
+              <button id="uiZoomOut" type="button" title="缩小界面" aria-label="缩小界面">−</button>
+              <span id="uiZoomValue">100%</span>
+              <button id="uiZoomIn" type="button" title="放大界面" aria-label="放大界面">＋</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><b>显示能力</b><span>HEIC 增益图按 SDR 显示；AVIF / Ultra HDR 由系统与 Chromium 决定。</span></div>
+            <span class="setting-value" id="displayCapability">—</span>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <div class="setting-heading"><span class="setting-index">03</span><div><h3>Windows 集成</h3><p>写入当前用户注册表，不需要管理员权限。</p></div></div>
+          <div class="win-card" id="winIntegration">
+            <div class="win-card-head">
+              <div class="win-card-title">
+                <span class="win-card-mark"><svg class="icon"><use href="#i-monitor"></use></svg></span>
+                <div><b>资源管理器集成</b><span id="shellStatusText" aria-live="polite">检查当前用户注册表…</span></div>
+              </div>
+              <span class="win-state" id="shellState">检查中</span>
+            </div>
+            <ul class="win-checks">
+              <li id="shellCheckMenu"><span class="win-check" aria-hidden="true"></span><span>图片右键菜单</span><em id="shellMenuState">—</em></li>
+              <li id="shellCheckOpen"><span class="win-check" aria-hidden="true"></span><span>打开方式列表</span><em id="shellOpenState">—</em></li>
+              <li id="shellCheckDefault"><span class="win-check" aria-hidden="true"></span><span>默认应用候选</span><em id="shellDefaultState">—</em></li>
+            </ul>
+            <div class="win-card-foot">
+              <button class="btn primary small" id="shellToggleBtn" type="button" disabled>写入 Windows 集成</button>
+              <button class="btn subtle small" id="shellDefaultBtn" type="button" disabled>选择默认应用</button>
+            </div>
+            <p class="win-fineprint">右键菜单和打开方式会立即写入当前用户注册表。Windows 不允许程序静默修改默认应用，最后一步由你在系统设置里确认。</p>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <div class="setting-heading"><span class="setting-index">04</span><div><h3>本地缓存</h3><p>上限 320 MB，按最近使用自动清理。</p></div></div>
+          <div class="cache-row">
+            <div class="cache-stat"><svg class="icon"><use href="#i-hard-drive"></use></svg><div><b id="cacheSize">计算中…</b><span id="cacheCount">—</span></div></div>
+            <button class="btn subtle small" id="clearCacheBtn" type="button">清空缓存</button>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <div class="setting-heading"><span class="setting-index">05</span><div><h3>关于</h3></div></div>
+          <div class="about-row">
+            <div class="about-mark"><svg><use href="#i-logo"></use></svg></div>
+            <div class="about-copy">
+              <b>留白 <span id="aboutVersion">2.0.0</span></b>
+              <p>HEIC / HEIF 与实况照片在本机处理，不上传任何服务器。<br />界面字体为 Noto Sans SC / Noto Serif SC（SIL OFL 1.1）；HEIC / AVIF 使用 Windows 原生 WIC 解码。</p>
+            </div>
+          </div>
+          <div class="format-chips">
+            <span>HEIC</span><span>JPEG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span><span>BMP</span><span>SVG</span><span>实况照片</span>
+          </div>
+        </section>
+      </div>
+      <footer class="modal-foot">
+        <span>本地运行 · 无需联网</span>
+        <span>按 <kbd>?</kbd> 查看快捷键</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-layer" id="shortcutsModal" hidden>
+    <div class="modal-backdrop" data-close="shortcuts"></div>
+    <div class="modal shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+      <header class="modal-head">
+        <div>
+          <h2 id="shortcutsTitle">快捷键</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="shortcuts" title="关闭" aria-label="关闭快捷键">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body shortcut-body">
+        <div class="shortcut-quick">
+          <div class="shortcut-quick-item"><span>看下一张</span><b>滚轮 · ← → · J K</b></div>
+          <div class="shortcut-quick-item"><span>看图更大</span><b>双击图片 · Ctrl + 滚轮</b></div>
+          <div class="shortcut-quick-item"><span>换个目录</span><b>[ · ] 或读完自动接力</b></div>
+          <div class="shortcut-quick-item"><span>单图 / 连续 / 翻页</span><b>Tab 循环</b></div>
+        </div>
+        <section class="shortcut-group">
+          <h3>导航</h3>
+          <div class="shortcut-row"><span>上一张 / 下一张</span><span><kbd>←</kbd><kbd>→</kbd><kbd>PgUp</kbd><kbd>PgDn</kbd><kbd>⌫</kbd></span></div>
+          <div class="shortcut-row"><span>上 / 下十张</span><span><kbd>Ctrl</kbd><kbd>PgUp</kbd><kbd>PgDn</kbd></span></div>
+          <div class="shortcut-row"><span>第一张 / 最后一张</span><span><kbd>Home</kbd><kbd>End</kbd></span></div>
+          <div class="shortcut-row"><span>上一个 / 下一个目录</span><span><kbd>[</kbd><kbd>]</kbd></span></div>
+          <div class="shortcut-row"><span>连续阅读内切换</span><span><kbd>J</kbd><kbd>K</kbd></span></div>
+          <div class="shortcut-row"><span>连续滚动</span><span><kbd>滚轮</kbd><kbd>Space</kbd></span></div>
+          <div class="shortcut-row"><span>翻页阅读前后</span><span><kbd>←</kbd><kbd>→</kbd><kbd>PgUp</kbd><kbd>PgDn</kbd><kbd>Space</kbd></span></div>
+          <div class="shortcut-row"><span>翻页双页 / 单页与封面单页</span><span><kbd>P</kbd><kbd>C</kbd></span></div>
+          <div class="shortcut-row"><span>切换翻页方向（左→右 / 日漫右→左）</span><span><kbd>D</kbd></span></div>
+          <div class="shortcut-row"><span>从连续 / 翻页返回单图</span><span><kbd>Enter</kbd><kbd>Esc</kbd></span></div>
+        </section>
+        <section class="shortcut-group">
+          <h3>视图</h3>
+          <div class="shortcut-row"><span>单图切换图片</span><span><kbd>滚轮</kbd></span></div>
+          <div class="shortcut-row"><span>缩放</span><span><kbd>Ctrl</kbd><kbd>滚轮</kbd><kbd>+</kbd><kbd>−</kbd></span></div>
+          <div class="shortcut-row"><span>适应窗口 / 实际大小 / 适应宽度</span><span><kbd>0</kbd><kbd>1</kbd><kbd>2</kbd></span></div>
+          <div class="shortcut-row"><span>单图适应 / 100%</span><span><kbd>双击</kbd></span></div>
+          <div class="shortcut-row"><span>连续阅读原位放大 / 还原</span><span><kbd>双击</kbd></span></div>
+          <div class="shortcut-row"><span>翻页边缘点击 / 双击缩放</span><span><kbd>边缘</kbd><kbd>双击</kbd></span></div>
+          <div class="shortcut-row"><span>单图旋转 / 水平·垂直翻转</span><span><kbd>R</kbd><kbd>⇧R</kbd><kbd>H</kbd><kbd>V</kbd></span></div>
+          <div class="shortcut-row"><span>缩放锁定（连拍对比锐度）</span><span><kbd>K</kbd></span></div>
+          <div class="shortcut-row"><span>命令面板（全功能直达）</span><span><kbd>Ctrl</kbd><kbd>K</kbd></span></div>
+          <div class="shortcut-row"><span>鼠标侧键翻页</span><span><kbd>后退</kbd><kbd>前进</kbd></span></div>
+          <div class="shortcut-row"><span>单图幻灯片</span><span><kbd>S</kbd></span></div>
+          <div class="shortcut-row"><span>图片信息</span><span><kbd>I</kbd></span></div>
+          <div class="shortcut-row"><span>文件夹结构</span><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>E</kbd></span></div>
+          <div class="shortcut-row"><span>实况照片</span><span><kbd>L</kbd></span></div>
+          <div class="shortcut-row"><span>全屏</span><span><kbd>F</kbd><kbd>F11</kbd><kbd>Alt</kbd><kbd>Enter</kbd></span></div>
+          <div class="shortcut-row"><span>单图 / 连续 / 翻页</span><span><kbd>Tab</kbd></span></div>
+        </section>
+        <section class="shortcut-group">
+          <h3>视频</h3>
+          <div class="shortcut-row"><span>播放 / 暂停 · 长按临时 2x 加速</span><span><kbd>Space</kbd></span></div>
+          <div class="shortcut-row"><span>快退 / 快进 5 秒（加 Shift 30 秒）</span><span><kbd>←</kbd><kbd>→</kbd></span></div>
+          <div class="shortcut-row"><span>逐帧后退 / 前进</span><span><kbd>,</kbd><kbd>.</kbd></span></div>
+          <div class="shortcut-row"><span>调节音量 / 静音</span><span><kbd>↑</kbd><kbd>↓</kbd><kbd>M</kbd></span></div>
+          <div class="shortcut-row"><span>上一个 / 下一个视频</span><span><kbd>滚轮</kbd><kbd>PgUp</kbd><kbd>PgDn</kbd></span></div>
+          <div class="shortcut-row"><span>循环模式（连播 / 单曲 / 暂停）</span><span><kbd>L</kbd></span></div>
+          <div class="shortcut-row"><span>A-B 区间循环 / 原画截帧</span><span><kbd>B</kbd><kbd>⇧S</kbd></span></div>
+          <div class="shortcut-row"><span>视频画面旋转 / 翻转</span><span><kbd>R</kbd><kbd>H</kbd><kbd>V</kbd></span></div>
+        </section>
+        <section class="shortcut-group">
+          <h3>文件</h3>
+          <div class="shortcut-row"><span>打开文件夹</span><span><kbd>Ctrl</kbd><kbd>O</kbd></span></div>
+          <div class="shortcut-row"><span>选择图片</span><span><kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>O</kbd></span></div>
+          <div class="shortcut-row"><span>搜索</span><span><kbd>Ctrl</kbd><kbd>F</kbd></span></div>
+          <div class="shortcut-row"><span>复制图片 / 路径</span><span><kbd>Ctrl</kbd><kbd>C</kbd><kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>C</kbd></span></div>
+          <div class="shortcut-row"><span>在资源管理器中显示</span><span><kbd>Ctrl</kbd><kbd>Enter</kbd></span></div>
+          <div class="shortcut-row"><span>界面缩放 / 还原</span><span><kbd>Ctrl</kbd><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></span></div>
+          <div class="shortcut-row"><span>移入回收站</span><span><kbd>Delete</kbd></span></div>
+          <div class="shortcut-row"><span>关闭弹层 / 退出全屏 / 退回单图</span><span><kbd>Esc</kbd></span></div>
+          <div class="shortcut-row"><span>快捷键面板</span><span><kbd>?</kbd></span></div>
+        </section>
+        <p class="shortcut-note">在目录树中选定目录后，最后一张继续下一张会自动进入下个目录；方括号 [ / ] 可手动切换。翻页方向按目录记住，两侧边缘点击也可翻页。Home / End 加 Ctrl 同样可用，Ctrl+PageUp / PageDown 为一次十张。</p>
+      </div>
+      <footer class="modal-foot"><span>留白 · 快捷键</span><span>键盘优先，鼠标也可以</span></footer>
+    </div>
+  </div>
+
+  <div class="modal-layer" id="confirmModal" hidden>
+    <div class="modal-backdrop" data-close="confirm"></div>
+    <div class="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="confirm-icon"><svg class="icon"><use href="#i-trash"></use></svg></div>
+      <h2 id="confirmTitle">移入回收站？</h2>
+      <p id="confirmText">这张图片将被移到系统回收站。</p>
+      <div class="confirm-actions">
+        <button class="btn ghost" type="button" data-close="confirm">取消</button>
+        <button class="btn danger" id="confirmTrashBtn" type="button">移入回收站</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="mini-player-host" id="miniPlayerHost" hidden aria-label="悬浮视频小窗" data-corner="bottom-right">
+    <div class="mini-player-card" id="miniPlayerCard">
+      <div class="mp-video-slot" id="miniPlayerVideoSlot"></div>
+      <div class="mp-overlay" id="miniPlayerOverlay">
+        <div class="mp-head" id="miniPlayerDragHandle" title="拖拽移动位置（松手自动吸附四角）">
+          <span class="mp-title" id="miniPlayerTitle">—</span>
+          <div class="mp-head-actions">
+            <button class="mp-icon-btn" id="miniPlayerReturnBtn" type="button" title="回到原视频主舞台" aria-label="回到原视频">
+              <svg class="icon"><use href="#i-return"></use></svg>
+            </button>
+            <button class="mp-icon-btn" id="miniPlayerCollapseBtn" type="button" title="折叠到边缘" aria-label="边缘折叠">
+              <svg class="icon"><use href="#i-chevron-right"></use></svg>
+            </button>
+            <button class="mp-icon-btn mp-close" id="miniPlayerCloseBtn" type="button" title="关闭小窗" aria-label="关闭小窗">
+              <svg class="icon"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div class="mp-foot">
+          <button class="mp-icon-btn" id="miniPlayerPlayBtn" type="button" title="播放 / 暂停" aria-label="播放或暂停">
+            <svg class="icon"><use href="#i-pause"></use></svg>
+          </button>
+          <input class="mp-seek" id="miniPlayerSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="小窗进度" />
+          <span class="mp-time" id="miniPlayerTime">00:00</span>
+          <button class="mp-icon-btn" id="miniPlayerMuteBtn" type="button" title="静音 / 取消静音" aria-label="静音">
+            <svg class="icon"><use href="#i-volume"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mp-resize" id="miniPlayerResize" title="拖拽等比缩放小窗" aria-hidden="true"></div>
+    </div>
+    <div class="mini-player-tab" id="miniPlayerTab" hidden>
+      <span class="mp-tab-dot" aria-hidden="true"></span>
+      <button class="mp-tab-expand" id="miniPlayerExpandBtn" type="button" title="展开悬浮小窗">
+        <span id="miniPlayerTabTitle">视频播放中</span>
+      </button>
+      <button class="mp-icon-btn" id="miniPlayerTabPlayBtn" type="button" title="播放 / 暂停" aria-label="播放或暂停">
+        <svg class="icon"><use href="#i-pause"></use></svg>
+      </button>
+      <button class="mp-icon-btn mp-close" id="miniPlayerTabCloseBtn" type="button" title="关闭小窗" aria-label="关闭小窗">
+        <svg class="icon"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+  <div class="drag-shield" id="dragShield" hidden></div>
+
+  <script src="./js/platform-bridge.js" defer></script>
+  <script src="./js/utils.js" defer></script>
+  <script src="./js/store.js" defer></script>
+  <script src="./js/osd.js" defer></script>
+  <script src="./js/cmd-palette.js" defer></script>
+  <script src="./js/mini-player.js" defer></script>
+  <script src="./js/window-controls.js" defer></script>
+  <script src="./js/viewer.js" defer></script>
+  <script src="./js/feed.js" defer></script>
+  <script src="./js/pager.js" defer></script>
+  <script src="./js/browser.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

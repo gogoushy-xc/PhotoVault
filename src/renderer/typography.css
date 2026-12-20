@@ -1,0 +1,580 @@
+/* 留白 — one type system.
+   Serif exists only for the two-character wordmark; everything else is the same
+   sans, differentiated by size, weight and tracking. */
+
+@font-face {
+  font-family: "Liubai UI";
+  src: url("../../assets/fonts/liubai-ui.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Liubai Wordmark";
+  src: url("../../assets/fonts/liubai-serif.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+7559, U+767D;
+}
+
+:root {
+  --font-sans: "Liubai UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-wordmark: "Liubai Wordmark", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", "Consolas", monospace;
+
+  --t-kicker: 12px;
+  --t-note: 12px;
+  --t-ui: 13px;
+  --t-body: 15px;
+  --t-title: 18px;
+  --t-display: 26px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  letter-spacing: .004em;
+  font-synthesis: none;
+}
+
+.brand-text b {
+  font-family: var(--font-wordmark);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+.wl-title {
+  font-family: var(--font-wordmark);
+  font-weight: 500;
+  letter-spacing: -.005em;
+}
+
+/* Shell */
+
+.tb-title {
+  font-size: 12px;
+  letter-spacing: .05em;
+}
+
+.tb-btn {
+  font-size: 13px;
+}
+
+.search-box input {
+  font-size: 15px;
+}
+
+.mode-switch button {
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.btn {
+  font-size: 13px;
+}
+
+.btn.small,
+.btn.subtle {
+  font-size: 12px;
+}
+
+.menu-item,
+.popover-item,
+.title-menu .menu-item {
+  font-size: 13px;
+}
+
+.popover-label,
+.title-menu .popover-label {
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+
+.menu-item kbd,
+.title-menu .menu-item kbd {
+  font-size: 12px;
+}
+
+/* Viewer */
+
+.file-index {
+  font: 500 12px var(--font-mono);
+  letter-spacing: .06em;
+}
+
+.vt-text h1 {
+  font-size: var(--t-title);
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+
+.vt-text p {
+  font: 12px var(--font-sans);
+  letter-spacing: .02em;
+}
+
+.badge {
+  font: 12px var(--font-sans);
+  letter-spacing: .04em;
+}
+
+.badge.live {
+  font-size: 12px;
+}
+
+.count-pill,
+.format-pill {
+  font: 12px var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.format-pill {
+  font-size: 12px;
+}
+
+.tool-btn.zoom-label {
+  font: 12px var(--font-mono);
+}
+
+.tool-btn.zoom-label:hover {
+  font-weight: 500;
+}
+
+.shortcut-hint {
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+
+.viewer-loading b,
+.viewer-error b {
+  font-size: 15px;
+}
+
+.viewer-loading p,
+.viewer-error p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.stage-empty {
+  font-size: 13px;
+}
+
+.stage-empty::before {
+  content: "";
+}
+
+/* Rail */
+
+.rail-index {
+  font-size: 12px;
+}
+
+.rail-handle span {
+  font-size: 12px;
+  letter-spacing: .18em;
+}
+
+/* Folder tree */
+
+.folder-panel-kicker {
+  font-size: 12px;
+  letter-spacing: .2em;
+}
+
+.folder-panel-title h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.folder-panel-meta {
+  font-size: 12px;
+}
+
+.folder-panel-tools button {
+  font-size: 12px;
+}
+
+.folder-scope-kicker {
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+
+.folder-scope b {
+  font-size: 15px;
+}
+
+.folder-scope-next {
+  font-size: 12px;
+}
+
+.folder-label {
+  font-size: 13px;
+}
+
+.folder-count {
+  font-size: 12px;
+}
+
+.folder-panel-foot {
+  font-size: 12px;
+}
+
+.folder-more {
+  font-size: 12px;
+}
+
+/* Info panel */
+
+.info-head h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.info-section h3 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+.info-row {
+  font-size: 13px;
+}
+
+.info-row span:first-child {
+  font-size: 13px;
+}
+
+.info-row span:last-child {
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.info-row.path span:last-child {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.info-format-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.info-empty {
+  font-size: 12px;
+}
+
+.info-actions .btn {
+  font-size: 12px;
+}
+
+/* Continuous reading */
+
+.feed-eyebrow {
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+
+.feed-head h2 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.feed-head-meta {
+  font-size: 13px;
+}
+
+.feed-sort-btn {
+  font-size: 12px;
+}
+
+.feed-now {
+  font-size: 13px;
+}
+
+.feed-now-index {
+  font: 12px var(--font-mono);
+}
+
+.feed-now-name {
+  font-size: 13px;
+}
+
+.feed-counter {
+  font: 12px var(--font-mono);
+}
+
+.feed-end .feed-end-kicker {
+  font-size: 12px;
+  letter-spacing: .22em;
+}
+
+.feed-end .feed-end-count {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  letter-spacing: .02em;
+}
+
+.feed-end .feed-end-count b {
+  margin-right: 2px;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.feed-end .btn {
+  font-size: 12px;
+}
+
+.feed-next {
+  font-size: 13px;
+}
+
+.feed-next-label {
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+
+.feed-next .btn {
+  font-size: 12px;
+}
+
+.feed-empty b {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.feed-empty p {
+  font-size: 13px;
+}
+
+.feed-coach {
+  font-size: 12px;
+}
+
+/* Welcome */
+
+.wl-kicker {
+  font-size: 12px;
+  letter-spacing: .18em;
+}
+
+
+
+
+
+.wl-drop {
+  font-size: 12px;
+}
+
+
+
+
+
+.wl-caption > span:first-child {
+  font-weight: 500;
+}
+
+
+
+
+
+.wl-textbtn {
+  font-size: 12px;
+}
+
+.section-label {
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+
+.text-action {
+  font-size: 12px;
+}
+
+.recent-text b {
+  font-size: 13px;
+}
+
+.recent-text small {
+  font-size: 12px;
+}
+
+/* Settings */
+
+.modal-head h2 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.modal-foot {
+  font-size: 12px;
+}
+
+.setting-index {
+  font-size: 12px;
+}
+
+.setting-heading h3 {
+  font-size: 15px;
+}
+
+.setting-heading p {
+  font-size: 12px;
+}
+
+.setting-copy b {
+  font-size: 13px;
+}
+
+.setting-copy span {
+  font-size: 12px;
+}
+
+.setting-value {
+  font-size: 13px;
+}
+
+
+
+.theme-label small {
+  font-size: 12px;
+}
+
+.range-wrap output {
+  font-size: 12px;
+}
+
+.zoom-stepper span {
+  font-size: 12px;
+}
+
+.cache-stat b {
+  font-size: 13px;
+}
+
+.cache-stat span {
+  font-size: 12px;
+}
+
+.about-copy b {
+  font-size: 15px;
+}
+
+.about-copy b span {
+  font-size: 12px;
+}
+
+.about-copy p {
+  font-size: 12px;
+}
+
+.format-chips span {
+  font-size: 12px;
+}
+
+/* Shortcuts */
+
+.shortcut-quick-item span {
+  font-size: 12px;
+}
+
+.shortcut-quick-item b {
+  font-size: 13px;
+}
+
+.shortcut-group h3 {
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+
+.shortcut-row {
+  font-size: 13px;
+}
+
+.shortcut-row kbd {
+  font-size: 12px;
+}
+
+.shortcut-note {
+  font-size: 12px;
+}
+
+/* Confirm */
+
+.confirm-modal h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.confirm-modal p {
+  font-size: 12px;
+}
+
+/* Transient */
+
+.toast {
+  font-size: 13px;
+}
+
+.scan-card b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.scan-card p {
+  font-size: 12px;
+}
+
+.scan-stats {
+  font-size: 13px;
+}
+
+.scan-path {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.drop-target b {
+  font-size: 26px;
+  letter-spacing: .04em;
+}
+
+.drop-target p {
+  font-size: 12px;
+}
+
+.live-kicker {
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+
+.live-head b {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.live-fab-label {
+  font-size: 12px;
+}
+
+.live-fab-label small {
+  font-size: 12px;
+}
+
+.live-error {
+  font-size: 12px;
+}
+
+@media (min-width: 2500px) and (min-height: 760px) {
+  .wl-title {
+    font-size: clamp(110px, 5.2vw, 146px);
+  }
+}
